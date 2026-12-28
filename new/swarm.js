@@ -43,7 +43,7 @@ window.createSwarm = (() => {
 /* Timing (seconds, at speed 1)                                               */
 /* ------------------------------------------------------------------------- */
 
-const LOOKAHEAD = 2; // box agents already flying in, ready for their turn
+const LOOKAHEAD = 1; // box agents already flying in, ready for their turn
 const ARRIVE_S = 0.5; // a box agent still in flight by now starts its turn anyway
 const NEXT_AT = 0.75; // the next element starts when this frame is this far along
 const TEXT_BOX_S = 0.22;
@@ -558,14 +558,6 @@ class Engine {
         const o = block.el.getBoundingClientRect();
         const bx0 = o.left + block.x0;
         const by0 = o.top + block.y0;
-        if (!block.boxer && t >= block.boxAt - 0.28 / speed) block.boxer = this.spawn(box.owner, bx0, by0, job.inner);
-        if (block.boxer && block.boxer.leftAt < 0) {
-          const e = smooth((t - block.boxAt) / (TEXT_BOX_S / speed));
-          block.boxer.tx = bx0 + (block.x1 - block.x0) * e;
-          block.boxer.ty = by0 + (block.y1 - block.y0) * e;
-          block.boxer.k = 150;
-          if (t >= block.boxAt + TEXT_BOX_S / speed) this.dismiss(block.boxer);
-        }
         const first = block.chars[0];
         if (!block.typist && t >= block.typeAt - 0.3 / speed) {
           block.typist = this.spawn(box.owner, o.left + first.l, o.top + (first.t + first.b) / 2, job.inner, true);
@@ -696,20 +688,6 @@ class Engine {
       for (const block of box.blocks) {
         if (!block.chars.length || t < block.boxAt) continue;
         const o = block.el.getBoundingClientRect();
-        const blockFade = block.typed ? fade : 1;
-        const le = smooth((t - block.boxAt) / (TEXT_BOX_S / speed));
-        const lh = block.y1 - block.y0;
-        this.drawFrame(
-          ctx,
-          job.inner,
-          o.left + block.x0 - 2,
-          o.top + block.y0 - 1,
-          (block.x1 - block.x0 + 4) * le,
-          (lh + 2) * le,
-          blockFade * 0.8,
-          opts.labels && lh > 30 ? "Text" : "",
-          0,
-        );
         // The caret: a solid bar at the end of what has been typed.
         if (!block.typed && t >= block.typeAt) {
           const shown = block.shown;

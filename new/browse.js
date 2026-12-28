@@ -10,12 +10,14 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void (button.hidden = true);
 
   // ---- the footer, built once, on first arrival ----
-  const PARTS = { '.links a': 'Link', '.row-end > span': 'Name', '.play': 'Playground', '.play-hint': 'Hint', '.browse': 'Button' };
+  const PARTS = { '.links': 'Links', '.play': 'Playground', '.play-end': 'Controls' };
   let swarm = null, arrived = false;
   const arm = () => {
     for (const [selector, label] of Object.entries(PARTS)) {
       foot.querySelectorAll(selector).forEach((part) => { part.dataset.swarmLabel = label; });
     }
+    // the links arrive with their frame; three typists side by side was a crowd
+    foot.querySelector('.links')?.setAttribute('data-swarm-skip', '');
     const css = getComputedStyle(document.documentElement);
     const ink = css.getPropertyValue('--ink').trim();
     swarm = window.createSwarm(foot, {

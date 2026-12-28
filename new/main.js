@@ -300,7 +300,6 @@ function buildMark() {
   mark.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch' && !drag) point(null); });
   mark.addEventListener('keydown', () => { byTouch = false; });
   document.addEventListener('pointerdown', (e) => { if (current && !mark.contains(e.target)) release(); });
-  if (matchMedia('(hover: none)').matches) $('.hint span').textContent = 'Tap a letter to change its font. Drag a corner to resize it.';
   new ResizeObserver(() => {
     if (!mark.clientWidth) return;
     measure();

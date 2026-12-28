@@ -45,6 +45,14 @@ const SITE = {
         "title": "Experience",
         "entries": [
           {
+            "title": "Kanu",
+            "description": "Design Engineer. Designing and building an enterprise AI product, and shaping its brand.",
+            "link": "",
+            "year": "Present",
+            "end": "",
+            "image": ""
+          },
+          {
             "title": "DigitalOcean",
             "description": "Product Design Intern. Sole designer on DO.Next, AI-assisted cloud management.",
             "link": "",
@@ -82,14 +90,6 @@ const SITE = {
             "link": "",
             "year": "2023",
             "end": "2024",
-            "image": ""
-          },
-          {
-            "title": "Kanu",
-            "description": "",
-            "link": "",
-            "year": "",
-            "end": "",
             "image": ""
           },
           {

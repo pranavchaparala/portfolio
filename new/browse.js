@@ -1,6 +1,6 @@
 /* Two things the footer does. The first time it is scrolled to, a swarm of cursor agents
-   (swarm.js) builds it. "Let AI browse" then has one agent walk the visitor through the case
-   studies, framing each part, until the visitor scrolls, taps, clicks or types. It is a scripted tour:
+   (swarm.js) builds it. "Let AI browse" then has one agent show the visitor the highlights: the
+   result, cover, one middle step and final screens of a few case studies, until the visitor scrolls, taps, clicks or types. It is a scripted tour:
    nothing is read by a model or sent anywhere. */
 (function buildBrowse() {
   const foot = document.querySelector('.foot');
@@ -45,6 +45,14 @@
   }, { rootMargin: '0px 0px 240px 0px' });
 
   // ---- the tour ----
+  // the projects with a stated result, and for each: its cover, one moment along the way
+  // and the final screens, by picture file name
+  const HIGHLIGHTS = {
+    clanx: ['1-web.jpg', '8-web.jpg', '12-web.jpg'], // cover, three drafts, search screen
+    'lectrix-ev': ['1-web.jpg', '3-web.jpg', '13-web.jpg'], // cover, the app before, final screens
+    lunaring: ['1-web.jpg', '2-web.png', '6-web.jpg'], // cover, principles, home screen
+  };
+
   const POINTER = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l12.6 4.6q1.4.8-.2 1.6L8.8 8.8 7.2 13.4q-.8 1.6-1.6.2z"/></svg>';
   let tour = null;
   const agent = el('div', { className: 'tour-agent', innerHTML: `${POINTER}<span>agent</span>` });
@@ -94,29 +102,18 @@
   const scrollAt = (top) => scrollTo({ top, behavior: 'instant' });
   const clampX = (x) => Math.max(8, Math.min(x, innerWidth - 96));
   const clampY = (y) => Math.max(8, Math.min(y, innerHeight - 110));
-  const click = async (node, mine) => {
-    const r = node.getBoundingClientRect();
-    move(clampX(r.left + Math.min(r.width / 2, 60)), clampY(r.top + r.height / 2));
-    await wait(1000);
-    if (tour !== mine) return false;
-    agent.classList.add('press');
-    await wait(300);
-    agent.classList.remove('press');
-    return tour === mine;
-  };
-  const kind = (node) => (node.matches('img, video') ? 'Image' : node.matches('.meta-grid') ? 'Details' : 'Section');
-
   // bring one part of the case study up, drag a frame around it, and hold while it is read
-  const show = async (node, mine) => {
+  const show = async (node, name, mine) => {
     const top = node.getBoundingClientRect().top + scrollY;
-    const from = scrollY, to = Math.max(0, top - Math.max(72, innerHeight * .16));
+    // centred where it fits, from near the top where it does not
+    const from = scrollY, to = Math.max(0, top - Math.max(64, (innerHeight - node.offsetHeight) / 2));
     frame.classList.remove('on');
     move(clampX(node.getBoundingClientRect().left), clampY(node.getBoundingClientRect().top + from - to));
     if (!(await tween(900, mine, (e) => scrollAt(from + (to - from) * e)))) return;
     const r = node.getBoundingClientRect();
     const height = Math.min(r.height, innerHeight - r.top - 72);
     Object.assign(frame.style, { left: `${r.left}px`, top: `${r.top + scrollY}px`, width: '0px', height: '0px' });
-    tag.textContent = kind(node);
+    tag.textContent = name;
     frame.classList.add('on');
     move(r.left, r.top);
     await wait(300);
@@ -128,62 +125,51 @@
     agent.classList.remove('drag');
     if (!dragged) return;
     frame.style.height = `${r.height}px`;
-    // a tall picture is walked down, cursor leading; anything else is simply held
+    // the rest of a picture taller than the screen, at a brisk pace
     const more = r.bottom - innerHeight + 72;
     if (more > 80) {
-      await wait(700);
+      await wait(600);
       const start = scrollY;
-      await tween(Math.min(9000, more * 4), mine, (e) => {
+      await tween(Math.min(2400, more * 4), mine, (e) => {
         scrollAt(start + more * e);
-        move(clampX(r.left + r.width * (.5 + .2 * Math.sin(e * 9))), innerHeight * .55);
+        move(clampX(r.left + r.width * .6), innerHeight * .55);
       });
       await wait(500);
     } else {
-      await wait(node.matches('img, video') ? 1900 : 1500);
+      await wait(node.matches('img') ? 1700 : 2200);
     }
   };
 
-  const read = async (mine) => {
-    // headings and the details table, then pictures; parts that sit together are one stop
-    let last = -Infinity;
-    for (const node of document.querySelectorAll('#study-body :is(h1, h2, h3, .tagline, .list-title, .meta-grid, img, video)')) {
-      if (tour !== mine) return;
-      if (!node.offsetWidth) continue;
+  // only what is worth a visitor's time: what came of it, how it got there, how it ended
+  const read = async (id, mine) => {
+    const [cover, along, final] = HIGHLIGHTS[id];
+    for (const [selector, name] of [['.meta-grid', 'Result'], [`img[src$="/${cover}"]`, 'Cover'], [`img[src$="/${along}"]`, 'Along the way'], [`img[src$="/${final}"]`, 'Final screens']]) {
+      const node = document.querySelector(`#study-body ${selector}`);
+      if (!node || tour !== mine) continue;
       if (node.matches('img') && !node.complete) { node.loading = 'eager'; await Promise.race([node.decode().catch(() => {}), wait(2500)]); }
-      const y = node.getBoundingClientRect().top + scrollY;
-      if (y - last < 160) continue;
-      last = y + node.offsetHeight - 160;
-      await show(node, mine);
+      await show(node, name, mine);
     }
     frame.classList.remove('on');
   };
 
   async function start() {
-    const studies = PROJECTS.filter((p) => p.study);
+    const studies = Object.keys(HIGHLIGHTS).map((id) => PROJECTS.find((p) => p.id === id && p.study)).filter(Boolean);
     if (tour || !studies.length) return;
     finish(); // show the footer whole if the agents are still on it
     const mine = (tour = {});
-    const here = studies.findIndex((p) => location.pathname.endsWith(`/work/${p.id}`));
     const from = button.getBoundingClientRect();
     move(from.left, from.top);
     document.body.append(frame, agent, note);
     STOPPERS.forEach((type) => addEventListener(type, stop, { capture: true, passive: true }));
 
-    for (let n = 0; n < studies.length; n++) {
-      const i = (here + 1 + n) % studies.length;
-      note.textContent = `AI is showing you ${studies[i].title} · ${n + 1}/${studies.length} · touch, scroll or press a key to stop`;
-      // later case studies are opened the way a visitor would, from the link at the end
-      const next = n && document.querySelector('#study-body .next');
-      if (next) {
-        const top = Math.max(0, next.getBoundingClientRect().top + scrollY - innerHeight * .5);
-        const at = scrollY;
-        if (!(await tween(900, mine, (e) => scrollAt(at + (top - at) * e)))) return;
-        if (!(await click(next, mine))) return;
-      }
-      if (!(await follow(`work/${studies[i].id}`, mine))) return;
-      await wait(900);
+    for (const [n, study] of studies.entries()) {
+      note.textContent = `AI is showing you the highlights · ${study.title} ${n + 1}/${studies.length} · touch, scroll or press a key to stop`;
+      // straight to it; the router has nothing to do if the visitor is already there
+      if (!location.pathname.endsWith(`/work/${study.id}`) && !(await follow(`work/${study.id}`, mine))) return;
+      scrollAt(0);
+      await wait(700);
       if (tour !== mine) return;
-      await read(mine);
+      await read(study.id, mine);
       if (tour !== mine) return;
     }
     stop();

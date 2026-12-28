@@ -848,3 +848,8 @@ html:has(#zoom[open]) { overflow: hidden; }
 .tour-frame.on { opacity: 1; }
 .tour-frame::before { content: ""; position: absolute; inset: -3px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 5px 5px no-repeat, linear-gradient(var(--ink), var(--ink)) 100% 0 / 5px 5px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 100% / 5px 5px no-repeat, linear-gradient(var(--ink), var(--ink)) 100% 100% / 5px 5px no-repeat; }
 .tour-frame span { position: absolute; left: 0; bottom: calc(100% + 6px); font: 500 9px/1 "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+/* list view: the same space on all four sides (the title and caption brought their own, which piled up at the top) */
+.cards.list .card { padding: 16px; }
+.cards.list .card .meta, .cards.list .card p { padding: 0; }
+.cards.list .card p { margin-top: 2px; }

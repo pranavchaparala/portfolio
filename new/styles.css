@@ -824,3 +824,31 @@ dialog#zoom::before, dialog#zoom::after { display: none; }
 #zoom img { display: block; flex: none; max-width: none; height: auto; margin: auto; }
 #zoom .close { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 2px; }
 html:has(#zoom[open]) { overflow: hidden; }
+
+/* footer: the button that sends the agents in */
+.play-end { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 24px; margin-top: 32px; }
+.play-end .play-hint { margin: 0; }
+.browse { margin-left: auto; min-height: 36px; padding: 0 14px; font: 500 11px/1.4 "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--ink); background: none; border: 1px solid var(--frame); border-radius: 2px; cursor: pointer; transition: background-color .2s; }
+.browse:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.browse:disabled { color: var(--muted); cursor: default; background: none; }
+@media (max-width: 500px) { .play-end { margin-top: 20px; } }
+
+/* the row with its preview out sits above the faded rows below it, stated outright because
+   some browsers paint those faded rows over the picture; it drops back once the picture has gone */
+.entry { z-index: 0; transition: opacity .3s var(--ease-out), z-index 0s .3s; }
+.entry:hover, .entry:focus, .entry:focus-within { z-index: 3; transition-delay: 0s; }
+
+/* the agent that walks a visitor through the case studies */
+.tour-agent { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; transition: translate .9s cubic-bezier(.65, 0, .35, 1); }
+.tour-agent svg { display: block; fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; paint-order: stroke; filter: drop-shadow(0 2px 4px rgb(0 0 0 / .18)); }
+.tour-agent span, .tour-note { font: 500 10px/1 "Geist Mono", monospace; background: var(--bg); color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent); box-shadow: 0 4px 14px -6px rgb(0 0 0 / .25); }
+.tour-agent span { display: inline-block; margin: 2px 0 0 11px; padding: 4px 8px; border-radius: 9px; }
+.tour-note { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); translate: -50% 0; z-index: 40; width: max-content; max-width: calc(100% - 32px); margin: 0; padding: 9px 12px; border-radius: 2px; line-height: 1.5; text-align: center; pointer-events: none; }
+
+.tour-agent svg { transition: scale .18s var(--ease-out); transform-origin: 0 0; }
+.tour-agent.press svg { scale: .72; }
+.tour-agent.drag { transition: none; }
+.tour-frame { position: absolute; z-index: 39; pointer-events: none; box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--ink) 42%, transparent); outline: 0 solid transparent; opacity: 0; transition: opacity .25s; }
+.tour-frame.on { opacity: 1; }
+.tour-frame::before { content: ""; position: absolute; inset: -3px; background: linear-gradient(var(--ink), var(--ink)) 0 0 / 5px 5px no-repeat, linear-gradient(var(--ink), var(--ink)) 100% 0 / 5px 5px no-repeat, linear-gradient(var(--ink), var(--ink)) 0 100% / 5px 5px no-repeat, linear-gradient(var(--ink), var(--ink)) 100% 100% / 5px 5px no-repeat; }
+.tour-frame span { position: absolute; left: 0; bottom: calc(100% + 6px); font: 500 9px/1 "Geist Mono", monospace; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }

@@ -603,7 +603,7 @@ function openViewer(x) {
   $('#viewer-media').replaceChildren(media);
   $('#viewer-title').textContent = x.title;
   $('#viewer-text').textContent = x.description || '';
-  $('#viewer-tools').textContent = x.tools || '';
+  $('#viewer-tools').textContent = [x.category, x.tools].filter(Boolean).join(' · ');
   viewer.showModal();
 }
 $('.close', viewer).addEventListener('click', () => viewer.close());

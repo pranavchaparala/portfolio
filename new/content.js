@@ -115,7 +115,7 @@ const SITE = {
           },
           {
             "title": "National Institute of Fashion Technology",
-            "description": "Industrial Design",
+            "description": "Bachelor in Design",
             "link": "",
             "year": "2019",
             "end": "2023",

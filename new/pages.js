@@ -1,5 +1,5 @@
 /* ---------- index and tools: a ledger with a preview that follows the row ---------- */
-function buildLedger(root, heads, items) {
+function buildLedger(root, heads, items, { sortable = false } = {}) {
   const img = el('img', { alt: '' });
   const peek = el('div', { className: 'peek', ariaHidden: 'true' }, img);
   const list = el('ol');
@@ -8,11 +8,13 @@ function buildLedger(root, heads, items) {
     if (img.getAttribute('src') !== src) img.src = src;
     const below = row.offsetTop + row.offsetHeight;
     const fits = below + peek.offsetHeight <= list.offsetTop + list.offsetHeight;
-    peek.style.translate = `0 ${fits ? below : row.offsetTop - peek.offsetHeight}px`;
+    // a short (filtered) list may have no room either way: hang below rather than cover what's above
+    const above = row.offsetTop - peek.offsetHeight;
+    peek.style.translate = `0 ${fits || above < list.offsetTop ? below : above}px`;
     peek.classList.add('on');
   };
 
-  items.forEach((item) => {
+  const rows = items.map((item) => {
     const row = el(item.href ? 'a' : 'button', item.href ? { href: item.href } : { type: 'button' },
       el('span', { className: 'key', textContent: item.key }),
       el('span', { className: 'name', textContent: item.name }),
@@ -22,14 +24,63 @@ function buildLedger(root, heads, items) {
     if (item.open) row.addEventListener('click', item.open);
     row.addEventListener('pointerenter', () => show(row, item.img));
     row.addEventListener('focus', () => show(row, item.img));
-    list.append(el('li', {}, row));
+    const li = el('li', {}, row);
+    list.append(li);
+    return { item, li };
   });
 
   list.addEventListener('pointerleave', () => peek.classList.remove('on'));
   list.addEventListener('focusout', () => peek.classList.remove('on'));
+  if (!sortable) {
+    root.append(
+      el('div', { className: 'ledger-head', ariaHidden: 'true' }, ...heads.map((h) => el('span', { textContent: h }))),
+      list, peek);
+    return;
+  }
+
+  // filter by category, sort by any column; a row keeps its number wherever it lands
+  const by = ['key', 'name', 'kind'];
+  let only = '';
+  let sort = 'key';
+  let down = false;
+  const press = (label, onClick, extra = {}) => {
+    const b = el('button', { type: 'button', textContent: label, ...extra });
+    b.addEventListener('click', onClick);
+    return b;
+  };
+  const kinds = [...new Set(items.map((i) => i.kind).filter(Boolean))];
+  const count = (kind) => (kind ? items.filter((i) => i.kind === kind).length : items.length);
+  const filters = ['', ...kinds.sort((a, b) => count(b) - count(a) || a.localeCompare(b))].map((kind) => {
+    const b = press(kind || 'All', () => { only = kind; apply(); });
+    b.append(el('sup', { textContent: count(kind) }));
+    return { kind, b };
+  });
+  const sorts = heads.map((h, i) => press(h, () => {
+    down = sort === by[i] && !down;
+    sort = by[i];
+    apply();
+  }));
+
+  function apply() {
+    rows.sort((a, b) => (String(a.item[sort]).localeCompare(String(b.item[sort])) || a.item.key.localeCompare(b.item.key)) * (down ? -1 : 1));
+    rows.forEach(({ item, li }) => {
+      li.hidden = Boolean(only) && item.kind !== only;
+      list.append(li);
+    });
+    filters.forEach(({ kind, b }) => b.setAttribute('aria-pressed', kind === only));
+    sorts.forEach((b, i) => {
+      const on = by[i] === sort;
+      b.dataset.dir = on ? (down ? 'down' : 'up') : '';
+      b.setAttribute('aria-label', `Sort by ${heads[i]}${on ? `, now ${down ? 'descending' : 'ascending'}` : ''}`);
+    });
+    peek.classList.remove('on');
+  }
+
   root.append(
-    el('div', { className: 'ledger-head', ariaHidden: 'true' }, ...heads.map((h) => el('span', { textContent: h }))),
+    el('div', { className: 'filters', role: 'group', ariaLabel: 'Show one category' }, ...filters.map((f) => f.b)),
+    el('div', { className: 'ledger-head' }, ...sorts),
     list, peek);
+  apply();
 }
 
 buildLedger($('#index-ledger'), ['Year', 'Title', 'Category'],
@@ -42,14 +93,14 @@ buildLedger($('#index-ledger'), ['Year', 'Title', 'Category'],
   })));
 
 // Experiments: every one, opening in the viewer.
-buildLedger($('#tools-ledger'), ['No.', 'Title', 'Built with'],
+buildLedger($('#tools-ledger'), ['No.', 'Title', 'Category'],
   EXPERIMENTS.map((x, i) => ({
     key: String(i + 1).padStart(2, '0'),
     name: x.title,
-    kind: x.tools,
+    kind: x.category,
     img: x.thumb,
     open: () => openViewer(x),
-  })));
+  })), { sortable: true });
 
 /* ---------- carnet: a film case and a disc ---------- */
 (function buildCarnet() {
@@ -75,7 +126,7 @@ buildLedger($('#tools-ledger'), ['No.', 'Title', 'Built with'],
       live = found;
       const https = (s) => (/^https:\/\/[^"\\]+$/.test(s) ? s : '');
       live.url = https(found.url);
-      draw({ kicker: d.kicker, title: found.title, sub: found.sub, art: https(found.art) || d.art });
+      draw({ kicker: d.kicker, title: found.title, sub: found.sub, art: https(found.art) || (found.title === d.title ? d.art : '') });
     };
   });
 
@@ -180,7 +231,7 @@ document.querySelectorAll('.entry[data-img]').forEach((entry) => {
       const current = {};
       for (const key of ['watch', 'repeat']) {
         const found = data[key];
-        current[key] = found ? { ...CARNET[key], title: found.title, sub: found.sub, art: https(found.art) || CARNET[key].art } : CARNET[key];
+        current[key] = found ? { ...CARNET[key], title: found.title, sub: found.sub, art: https(found.art) || (found.title === CARNET[key].title ? CARNET[key].art : '') } : CARNET[key];
         if (found) tiles[key].show(current[key]);
         if (own(key).length) tiles[key].suggest(own(key), 'suggested');
       }

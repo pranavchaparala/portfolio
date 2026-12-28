@@ -77,7 +77,7 @@ async function get(url, headers) {
 
 export async function collect(env = process.env) {
   const jobs = {};
-  const user = env.LETTERBOXD_USER;
+  const user = env.LETTERBOXD_USER || 'pranavchaparala'; // public, so no setup is needed
   if (user && /^\w+$/.test(user)) {
     jobs.watch = async () => latestFilm(await (await get(`https://letterboxd.com/${user}/rss/`, { 'User-Agent': 'carnet/1.0' })).text());
   }

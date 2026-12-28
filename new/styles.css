@@ -787,3 +787,31 @@ main { box-sizing: border-box; min-height: calc(100vh - 120px); min-height: calc
 
 /* the label beside a project title: quiet, in the same type as the caption */
 .card .year { font: 400 14px/1.5 "Inter Tight", sans-serif; text-transform: none; letter-spacing: 0; color: var(--muted); }
+
+/* ---------- experiments: filter by category, sort by column ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 24px; }
+.filters button { padding: 6px 0; font: 400 14px/1.5 "Inter Tight", sans-serif; color: var(--muted); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+.filters button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.filters button:hover { color: var(--ink); }
+.filters sup { margin-left: 2px; font: 400 10px "Geist Mono", monospace; }
+.ledger-head button { padding: 0; font: inherit; text-transform: inherit; letter-spacing: inherit; color: inherit; text-align: left; transition: color .2s; }
+.ledger-head button:hover, .ledger-head button[data-dir="up"], .ledger-head button[data-dir="down"] { color: var(--ink); }
+.ledger-head button:last-child { text-align: right; }
+.ledger-head button[data-dir="up"]::after { content: " ↑"; }
+.ledger-head button[data-dir="down"]::after { content: " ↓"; }
+/* phones have no columns, but the sort buttons still need to be there */
+@media (hover: none), (max-width: 700px) {
+  .ledger.tools .ledger-head { display: flex; gap: 20px; }
+  .ledger.tools .ledger-head button { padding: 4px 0; }
+}
+
+/* rows just slide over: no dash. The About preview is larger and hangs below its row, so the row stays readable */
+.ledger .name::before, .entry b::before { content: none; }
+@media (min-width: 601px) {
+  .entry .mini { top: calc(100% - 6px); right: 0; width: 300px; translate: none; transform-origin: top right; }
+}
+
+/* just above phone width the last column keeps its own width, so category names aren't cut off */
+@media (min-width: 701px) and (max-width: 760px) and (hover: hover) {
+  .ledger .ledger-head, .ledger li > *, .ledger.tools .ledger-head, .ledger.tools li > * { grid-template-columns: 40px minmax(0, 1fr) 112px; }
+}

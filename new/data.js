@@ -142,6 +142,7 @@ const EXPERIMENTS = [
     {
         "title": "Loom",
         "description": "The AI-powered tool that instantly swaps everyday objects with perfectly lit movie props.",
+        "category": "AI",
         "tools": "HTML, Python, Nanobanana API",
         "thumb": "assets/thumbs/playground20.jpg",
         "media": "assets/experiments/playground20.mp4"
@@ -149,6 +150,7 @@ const EXPERIMENTS = [
     {
         "title": "De//Faced",
         "description": "An interactive 3D self-portrait that uses conversational AI to generate custom sticker graffiti.",
+        "category": "AI",
         "tools": "HTML, Python, Nanobanana API",
         "thumb": "assets/thumbs/playground21.jpg",
         "media": "assets/experiments/playground21.mp4"
@@ -156,6 +158,7 @@ const EXPERIMENTS = [
     {
         "title": "Data Experience",
         "description": "An interactive generative installation that translates real-time human movement into a dynamic silhouette composed of machine-predicted sketches.",
+        "category": "AI",
         "tools": "HTML, Python, MediaPipe, JavaScript, Dataset",
         "thumb": "assets/thumbs/playground22.jpg",
         "media": "assets/experiments/playground22.mp4"
@@ -163,27 +166,31 @@ const EXPERIMENTS = [
     {
         "title": "Inkā Logo",
         "description": "An elephant symbol built on a golden spiral, with a rounded custom wordmark.",
-        "tools": "Branding",
+        "category": "Branding",
+        "tools": "",
         "thumb": "assets/thumbs/brand-inka.jpg",
         "media": "assets/experiments/brand-inka.mp4"
     },
     {
         "title": "Stalk Supplements Motif",
         "description": "Stems with the logo’s own weight and curves grow around the name and sprout its leaves.",
-        "tools": "Branding",
+        "category": "Branding",
+        "tools": "",
         "thumb": "assets/thumbs/brand-stalk.jpg",
         "media": "assets/experiments/brand-stalk.mp4"
     },
     {
         "title": "Clear Cocktail Logo",
         "description": "Two C’s, an eye and a cocktail glass in one symbol.",
-        "tools": "Branding",
+        "category": "Branding",
+        "tools": "",
         "thumb": "assets/thumbs/brand-clear.jpg",
         "media": "assets/experiments/brand-clear.mp4"
     },
     {
         "title": "Boolean Algebra",
         "description": "Algorithmic Geometry Study",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground2.jpg",
         "media": "assets/experiments/playground2.mp4"
@@ -191,6 +198,7 @@ const EXPERIMENTS = [
     {
         "title": "Piece Together",
         "description": "Mixed Reality Puzzle Game for Apple Vision Pro",
+        "category": "Mixed Reality",
         "tools": "Unity",
         "thumb": "assets/thumbs/playground19.jpg",
         "media": "assets/experiments/playground19.mp4"
@@ -198,6 +206,7 @@ const EXPERIMENTS = [
     {
         "title": "Metropolis",
         "description": "Generative Cityscape in P5JS",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground5.jpg",
         "media": "assets/experiments/playground5.png"
@@ -205,6 +214,7 @@ const EXPERIMENTS = [
     {
         "title": "Genuary Without a Font",
         "description": "Generative Cityscape in P5JS",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground1.jpg",
         "media": "assets/experiments/playground1.png"
@@ -212,6 +222,7 @@ const EXPERIMENTS = [
     {
         "title": "Fibonacci Sequence",
         "description": "Audio Reactive Golden Spiral in P5JS",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground4.jpg",
         "media": "assets/experiments/playground4.mp4"
@@ -219,6 +230,7 @@ const EXPERIMENTS = [
     {
         "title": "Cheriyal Collection",
         "description": "Product Design for Cheriyal Handicrafts",
+        "category": "Product",
         "tools": "",
         "thumb": "assets/thumbs/playground13.jpg",
         "media": "assets/experiments/playground13.mp4"
@@ -226,6 +238,7 @@ const EXPERIMENTS = [
     {
         "title": "SĀR Rise Collection",
         "description": "Furniture Design - Seating",
+        "category": "Product",
         "tools": "",
         "thumb": "assets/thumbs/playground11.jpg",
         "media": "assets/experiments/playground11.mp4"
@@ -233,6 +246,7 @@ const EXPERIMENTS = [
     {
         "title": "ASCII Video Encoding",
         "description": "Python Video Encoding",
+        "category": "Code",
         "tools": "Python",
         "thumb": "assets/thumbs/playground3.jpg",
         "media": "assets/experiments/playground3.mp4"
@@ -240,6 +254,7 @@ const EXPERIMENTS = [
     {
         "title": "Lowres",
         "description": "Audio Reactive Low Resolution in P5JS",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground6.jpg",
         "media": "assets/experiments/playground6.mp4"
@@ -247,6 +262,7 @@ const EXPERIMENTS = [
     {
         "title": "Mamun Investment Onboarding",
         "description": "Motion Design and Animation",
+        "category": "Motion",
         "tools": "",
         "thumb": "assets/thumbs/playground10.jpg",
         "media": "assets/experiments/playground10.mp4"
@@ -254,6 +270,7 @@ const EXPERIMENTS = [
     {
         "title": "Flux",
         "description": "Noise Field Visualization",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground8.jpg",
         "media": "assets/experiments/playground8.png"
@@ -261,6 +278,7 @@ const EXPERIMENTS = [
     {
         "title": "Straight Outta Olympus",
         "description": "Brand and Graphic Design for College Fest",
+        "category": "Branding",
         "tools": "",
         "thumb": "assets/thumbs/playground15.jpg",
         "media": "assets/experiments/playground15.mp4"
@@ -268,6 +286,7 @@ const EXPERIMENTS = [
     {
         "title": "Vaccine",
         "description": "Illustration for Covid-19 Awareness",
+        "category": "Illustration",
         "tools": "",
         "thumb": "assets/thumbs/playground14.jpg",
         "media": "assets/experiments/playground14.mp4"
@@ -275,6 +294,7 @@ const EXPERIMENTS = [
     {
         "title": "Logo Exploration",
         "description": "Logo's for covid variants in various design styles",
+        "category": "Branding",
         "tools": "",
         "thumb": "assets/thumbs/playground17.jpg",
         "media": "assets/experiments/playground17.mp4"
@@ -282,6 +302,7 @@ const EXPERIMENTS = [
     {
         "title": "Clear Cocktail",
         "description": "Packaging Design for a Beverage Brand",
+        "category": "Branding",
         "tools": "",
         "thumb": "assets/thumbs/playground16.jpg",
         "media": "assets/experiments/playground16.mp4"
@@ -289,6 +310,7 @@ const EXPERIMENTS = [
     {
         "title": "Nothing Point",
         "description": "Fluid Simulation Concept",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground7.jpg",
         "media": "assets/experiments/playground7.png"
@@ -296,6 +318,7 @@ const EXPERIMENTS = [
     {
         "title": "Bling Smart Accessories",
         "description": "Product Design for Smart Wearable Concept",
+        "category": "Product",
         "tools": "",
         "thumb": "assets/thumbs/playground18.jpg",
         "media": "assets/experiments/playground18.mp4"
@@ -303,6 +326,7 @@ const EXPERIMENTS = [
     {
         "title": "Echo",
         "description": "Recursive Pattern Echo",
+        "category": "Code",
         "tools": "Javascript",
         "thumb": "assets/thumbs/playground9.jpg",
         "media": "assets/experiments/playground9.png"

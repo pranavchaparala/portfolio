@@ -4,10 +4,10 @@
 const CARNET = {
   "watch": {
     "kicker": "Watched lately",
-    "title": "Thoroughfare",
-    "sub": "Director · Rating",
-    "art": "",
-    "url": ""
+    "title": "Avengers: Doomsday",
+    "sub": "2026 · ★★★½",
+    "art": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411",
+    "url": "https://letterboxd.com/pranavchaparala/film/avengers-doomsday/"
   },
   "repeat": {
     "kicker": "On repeat these days",

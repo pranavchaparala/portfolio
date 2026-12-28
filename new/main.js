@@ -688,6 +688,12 @@ async function route() {
     body.append(el('a', { className: 'next', href: `work/${next.id}` },
       el('span', { textContent: 'Next project' }), el('span', { textContent: `${next.title} →` })));
     body.querySelectorAll('video').forEach((v) => { v.muted = true; v.play().catch(() => {}); });
+    body.querySelectorAll('img').forEach((img) => {
+      if (img.closest('a')) return;
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', `Enlarge ${img.alt || 'image'}`);
+    });
   } catch {
     body.replaceChildren(el('p', { textContent: 'This case study could not be loaded.' }));
   }
@@ -738,3 +744,38 @@ route();
 const markScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > 160);
 addEventListener('scroll', markScroll, { passive: true });
 markScroll();
+
+/* ---------- tap a case study picture to read it up close ---------- */
+const zoomImg = el('img', { alt: '' });
+const zoomPan = el('div', { className: 'pan' }, zoomImg);
+const zoomClose = el('button', { type: 'button', className: 'close', textContent: 'Close' });
+const zoom = el('dialog', { id: 'zoom' }, zoomPan, zoomClose);
+zoom.setAttribute('aria-label', 'Enlarged image');
+document.body.append(zoom);
+
+// at: where on the picture was tapped, 0 to 1, so that spot is what comes up
+function enlarge(img, at = { x: .5, y: .5 }) {
+  zoomImg.src = img.currentSrc || img.src;
+  zoomImg.alt = img.alt;
+  zoom.showModal();
+  // a phone gets up to 2.5 screens of width to pan across; never past the file's own pixels
+  const room = innerWidth > 600 ? innerWidth - 64 : innerWidth * 2.5;
+  zoomImg.style.width = `${Math.max(Math.min(img.naturalWidth, room), Math.min(innerWidth, img.clientWidth))}px`;
+  zoomPan.scrollTo(at.x * zoomImg.offsetWidth - zoomPan.clientWidth / 2, at.y * zoomImg.offsetHeight - zoomPan.clientHeight / 2);
+}
+
+$('#study-body').addEventListener('click', (e) => {
+  const img = e.target.closest('img[role="button"]');
+  if (!img || !img.naturalWidth) return;
+  const box = img.getBoundingClientRect();
+  // a click from the keyboard or a screen reader has no position
+  enlarge(img, e.detail ? { x: (e.clientX - box.left) / box.width, y: (e.clientY - box.top) / box.height } : undefined);
+});
+$('#study-body').addEventListener('keydown', (e) => {
+  if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches('img[role="button"]') || !e.target.naturalWidth) return;
+  e.preventDefault();
+  enlarge(e.target);
+});
+zoom.addEventListener('click', () => zoom.close()); // a drag pans; only a tap gets here
+addEventListener('popstate', () => zoom.close());
+addEventListener('hashchange', () => zoom.close());

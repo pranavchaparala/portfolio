@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/new/">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lectrix EV — Pranav Chaparala</title>
+  <meta name="description" content="EV scooter app: battery and trip planning.">
+  <link rel="canonical" href="https://pranavchaparala.com/new/work/lectrix-ev">
+  <meta property="og:title" content="Lectrix EV — Pranav Chaparala">
+  <meta property="og:description" content="EV scooter app: battery and trip planning.">
+  <meta property="og:url" content="https://pranavchaparala.com/new/work/lectrix-ev">
+  <meta property="og:image" content="https://pranavchaparala.com/covers/lectrix1-web.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@100..900&family=Newsreader:opsz,wght@16,200..800&family=Roboto+Slab:wght@100..900&family=Geist+Mono:wght@100..900&display=swap">
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="analytics.js"></script>
+</head>
+<body>
+  <nav class="corner" aria-label="Links">
+    <a class="word" href="#">Home</a>
+    <a class="word" href="#index">Index</a>
+    <a class="word" href="#experiments">Experiments</a>
+    <a class="word" href="#about">About</a>
+    <a id="nav-github" href="https://github.com/pranavchaparala" target="_blank" rel="noopener" aria-label="GitHub">
+      <svg viewBox="0 0 24 24"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8M15 21v-3.3c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.600 4.600 0 0 0-1.3-3.2 4.200 4.200 0 0 0-.1-3.2s-1.100-.3-3.500 1.3a12 12 0 0 0-6.200 0C6.500 3 5.400 3.300 5.400 3.300a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.700c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V21"/></svg>
+    </a>
+    <button type="button" id="theme" aria-label="Switch colour theme"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5"/></svg></button>
+  </nav>
+
+  <main id="home">
+    <header class="top">
+      <h1 class="mark" aria-label="Pranav"></h1>
+      <p class="hint"><span>Click a letter to change its font. Drag a corner to resize it.</span></p>
+      <p class="lede" id="home-lede"></p>
+    </header>
+
+    <section class="intro" aria-label="Highlights">
+      <ul class="facts" id="home-facts"></ul>
+      <p class="links" id="home-links"></p>
+    </section>
+
+    <section aria-labelledby="projects-label">
+      <div class="section-head">
+        <h2 class="label" id="projects-label">Projects <sup></sup></h2>
+        <div class="toggle" role="group" aria-label="Project layout">
+          <button type="button" data-view="list" aria-label="List view"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <button type="button" data-view="grid" aria-label="Grid view"><svg viewBox="0 0 24 24" class="fill"><rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="8" rx="1.500"/><rect x="3" y="13" width="8" height="8" rx="1.500"/><rect x="13" y="13" width="8" height="8" rx="1.500"/></svg></button>
+        </div>
+      </div>
+      <div id="project-cards" class="cards"></div>
+      <a class="more" href="#index" id="projects-more"></a>
+    </section>
+
+    <section aria-labelledby="experiments-label">
+      <div class="section-head"><h2 class="label" id="experiments-label">Experiments <sup></sup></h2></div>
+      <div id="experiment-tiles" class="tiles"></div>
+      <a class="more" href="#experiments" id="experiments-more"></a>
+    </section>
+  </main>
+
+  <main id="index" class="page" hidden>
+    <div class="section-head"><h1 class="label">Index</h1></div>
+    <div class="ledger" id="index-ledger"></div>
+  </main>
+
+  <main id="experiments" class="page" hidden>
+    <div class="section-head"><h1 class="label">Experiments</h1></div>
+    <div class="ledger tools" id="tools-ledger"></div>
+  </main>
+
+  <main id="carnet" class="page" hidden>
+    <a href="#" class="back">Back<i aria-hidden="true"></i></a>
+    <div class="section-head split">
+      <h1 class="label">Carnet</h1>
+      <div class="toggle" role="group" aria-label="Show">
+        <button type="button" class="ruled" data-view="shelf" aria-pressed="true">Now</button>
+        <button type="button" class="ruled" data-view="carry" aria-pressed="false">Carry</button>
+      </div>
+    </div>
+    <div class="shelf" id="shelf"></div>
+    <ul class="carry" id="carry" hidden></ul>
+  </main>
+
+  <main id="about" class="page" hidden>
+    <div class="about">
+      <h1 class="label">About</h1>
+      <p class="about-lede" id="about-lede"></p>
+      <p class="about-links" id="about-links"></p>
+      <div class="spot" id="about-sections"></div>
+      <h2 class="label">Lately</h2>
+      <div class="pack" id="pack"></div>
+    </div>
+  </main>
+
+  <main id="study" hidden>
+    <a href="#" class="back">Back<i aria-hidden="true"></i></a>
+    <article id="study-body"></article>
+  </main>
+
+  <footer class="foot">
+    <div class="row-end">
+      <p class="links" id="foot-links"></p>
+      <span>Pranav Chaparala · New York <time id="clock"></time></span>
+    </div>
+    <div class="play">
+      <svg class="surname" viewBox="0 0 680 190" aria-hidden="true"></svg>
+      <input id="play-input" type="text" maxlength="24" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Type playground: write anything and it is set here">
+    </div>
+    <p class="play-hint" aria-hidden="true"></p>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title" autofocus>
+    <div class="sheet-head"><span>Experiment</span><button type="button" class="close">Close</button></div>
+    <div id="viewer-media"></div>
+    <div class="sheet-foot">
+      <h3 id="viewer-title"></h3>
+      <p id="viewer-text" class="muted"></p>
+      <p id="viewer-tools"></p>
+    </div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <script src="site.js"></script>
+  <script src="carnet.js"></script>
+  <script src="carnet-art.js"></script>
+  <script src="suggest.js"></script>
+  <script src="pages.js"></script>
+  <script src="foot.js"></script>
+</body>
+</html>

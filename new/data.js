@@ -139,158 +139,172 @@ const PROJECTS = [
 ];
 
 const EXPERIMENTS = [
-  {
-    "title": "Loom",
-    "description": "The AI-powered tool that instantly swaps everyday objects with perfectly lit movie props.",
-    "tools": "HTML, Python, Nanobanana API",
-    "thumb": "assets/thumbs/playground20.jpg",
-    "media": "assets/experiments/playground20.mp4"
-  },
-  {
-    "title": "De//Faced",
-    "description": "An interactive 3D self-portrait that uses conversational AI to generate custom sticker graffiti.",
-    "tools": "HTML, Python, Nanobanana API",
-    "thumb": "assets/thumbs/playground21.jpg",
-    "media": "assets/experiments/playground21.mp4"
-  },
-  {
-    "title": "Data Experience",
-    "description": "An interactive generative installation that translates real-time human movement into a dynamic silhouette composed of machine-predicted sketches.",
-    "tools": "HTML, Python, MediaPipe, JavaScript, Dataset",
-    "thumb": "assets/thumbs/playground22.jpg",
-    "media": "assets/experiments/playground22.mp4"
-  },
-  {
-    "title": "Boolean Algebra",
-    "description": "Algorithmic Geometry Study",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground2.jpg",
-    "media": "assets/experiments/playground2.mp4"
-  },
-  {
-    "title": "Piece Together",
-    "description": "Mixed Reality Puzzle Game for Apple Vision Pro",
-    "tools": "Unity",
-    "thumb": "assets/thumbs/playground19.jpg",
-    "media": "assets/experiments/playground19.mp4"
-  },
-  {
-    "title": "Metropolis",
-    "description": "Generative Cityscape in P5JS",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground5.jpg",
-    "media": "assets/experiments/playground5.png"
-  },
-  {
-    "title": "Genuary Without a Font",
-    "description": "Generative Cityscape in P5JS",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground1.jpg",
-    "media": "assets/experiments/playground1.png"
-  },
-  {
-    "title": "Fibonacci Sequence",
-    "description": "Audio Reactive Golden Spiral in P5JS",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground4.jpg",
-    "media": "assets/experiments/playground4.mp4"
-  },
-  {
-    "title": "Cheriyal Collection",
-    "description": "Product Design for Cheriyal Handicrafts",
-    "tools": "",
-    "thumb": "assets/thumbs/playground13.jpg",
-    "media": "assets/experiments/playground13.mp4"
-  },
-  {
-    "title": "SĀR Rise Collection",
-    "description": "Furniture Design - Seating",
-    "tools": "",
-    "thumb": "assets/thumbs/playground11.jpg",
-    "media": "assets/experiments/playground11.mp4"
-  },
-  {
-    "title": "ASCII Video Encoding",
-    "description": "Python Video Encoding",
-    "tools": "Python",
-    "thumb": "assets/thumbs/playground3.jpg",
-    "media": "assets/experiments/playground3.mp4"
-  },
-  {
-    "title": "Lowres",
-    "description": "Audio Reactive Low Resolution in P5JS",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground6.jpg",
-    "media": "assets/experiments/playground6.mp4"
-  },
-  {
-    "title": "Mamun Investment Onboarding",
-    "description": "Motion Design and Animation",
-    "tools": "",
-    "thumb": "assets/thumbs/playground10.jpg",
-    "media": "assets/experiments/playground10.mp4"
-  },
-  {
-    "title": "Flux",
-    "description": "Noise Field Visualization",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground8.jpg",
-    "media": "assets/experiments/playground8.png"
-  },
-  {
-    "title": "Straight Outta Olympus",
-    "description": "Brand and Graphic Design for College Fest",
-    "tools": "",
-    "thumb": "assets/thumbs/playground15.jpg",
-    "media": "assets/experiments/playground15.mp4"
-  },
-  {
-    "title": "Inkā Logo",
-    "description": "Brand Design for Fitness Diagnosis Platform",
-    "tools": "",
-    "thumb": "assets/thumbs/playground12.jpg",
-    "media": "assets/experiments/playground12.mp4"
-  },
-  {
-    "title": "Vaccine",
-    "description": "Illustration for Covid-19 Awareness",
-    "tools": "",
-    "thumb": "assets/thumbs/playground14.jpg",
-    "media": "assets/experiments/playground14.mp4"
-  },
-  {
-    "title": "Logo Exploration",
-    "description": "Logo's for covid variants in various design styles",
-    "tools": "",
-    "thumb": "assets/thumbs/playground17.jpg",
-    "media": "assets/experiments/playground17.mp4"
-  },
-  {
-    "title": "Clear Cocktail",
-    "description": "Packaging Design for a Beverage Brand",
-    "tools": "",
-    "thumb": "assets/thumbs/playground16.jpg",
-    "media": "assets/experiments/playground16.mp4"
-  },
-  {
-    "title": "Nothing Point",
-    "description": "Fluid Simulation Concept",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground7.jpg",
-    "media": "assets/experiments/playground7.png"
-  },
-  {
-    "title": "Bling Smart Accessories",
-    "description": "Product Design for Smart Wearable Concept",
-    "tools": "",
-    "thumb": "assets/thumbs/playground18.jpg",
-    "media": "assets/experiments/playground18.mp4"
-  },
-  {
-    "title": "Echo",
-    "description": "Recursive Pattern Echo",
-    "tools": "Javascript",
-    "thumb": "assets/thumbs/playground9.jpg",
-    "media": "assets/experiments/playground9.png"
-  }
+    {
+        "title": "Loom",
+        "description": "The AI-powered tool that instantly swaps everyday objects with perfectly lit movie props.",
+        "tools": "HTML, Python, Nanobanana API",
+        "thumb": "assets/thumbs/playground20.jpg",
+        "media": "assets/experiments/playground20.mp4"
+    },
+    {
+        "title": "De//Faced",
+        "description": "An interactive 3D self-portrait that uses conversational AI to generate custom sticker graffiti.",
+        "tools": "HTML, Python, Nanobanana API",
+        "thumb": "assets/thumbs/playground21.jpg",
+        "media": "assets/experiments/playground21.mp4"
+    },
+    {
+        "title": "Data Experience",
+        "description": "An interactive generative installation that translates real-time human movement into a dynamic silhouette composed of machine-predicted sketches.",
+        "tools": "HTML, Python, MediaPipe, JavaScript, Dataset",
+        "thumb": "assets/thumbs/playground22.jpg",
+        "media": "assets/experiments/playground22.mp4"
+    },
+    {
+        "title": "Inkā Logo",
+        "description": "An elephant symbol built on a golden spiral, with a rounded custom wordmark.",
+        "tools": "Branding",
+        "thumb": "assets/thumbs/brand-inka.jpg",
+        "media": "assets/experiments/brand-inka.mp4"
+    },
+    {
+        "title": "Stalk Supplements Motif",
+        "description": "Stems with the logo’s own weight and curves grow around the name and sprout its leaves.",
+        "tools": "Branding",
+        "thumb": "assets/thumbs/brand-stalk.jpg",
+        "media": "assets/experiments/brand-stalk.mp4"
+    },
+    {
+        "title": "Clear Cocktail Logo",
+        "description": "Two C’s, an eye and a cocktail glass in one symbol.",
+        "tools": "Branding",
+        "thumb": "assets/thumbs/brand-clear.jpg",
+        "media": "assets/experiments/brand-clear.mp4"
+    },
+    {
+        "title": "Boolean Algebra",
+        "description": "Algorithmic Geometry Study",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground2.jpg",
+        "media": "assets/experiments/playground2.mp4"
+    },
+    {
+        "title": "Piece Together",
+        "description": "Mixed Reality Puzzle Game for Apple Vision Pro",
+        "tools": "Unity",
+        "thumb": "assets/thumbs/playground19.jpg",
+        "media": "assets/experiments/playground19.mp4"
+    },
+    {
+        "title": "Metropolis",
+        "description": "Generative Cityscape in P5JS",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground5.jpg",
+        "media": "assets/experiments/playground5.png"
+    },
+    {
+        "title": "Genuary Without a Font",
+        "description": "Generative Cityscape in P5JS",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground1.jpg",
+        "media": "assets/experiments/playground1.png"
+    },
+    {
+        "title": "Fibonacci Sequence",
+        "description": "Audio Reactive Golden Spiral in P5JS",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground4.jpg",
+        "media": "assets/experiments/playground4.mp4"
+    },
+    {
+        "title": "Cheriyal Collection",
+        "description": "Product Design for Cheriyal Handicrafts",
+        "tools": "",
+        "thumb": "assets/thumbs/playground13.jpg",
+        "media": "assets/experiments/playground13.mp4"
+    },
+    {
+        "title": "SĀR Rise Collection",
+        "description": "Furniture Design - Seating",
+        "tools": "",
+        "thumb": "assets/thumbs/playground11.jpg",
+        "media": "assets/experiments/playground11.mp4"
+    },
+    {
+        "title": "ASCII Video Encoding",
+        "description": "Python Video Encoding",
+        "tools": "Python",
+        "thumb": "assets/thumbs/playground3.jpg",
+        "media": "assets/experiments/playground3.mp4"
+    },
+    {
+        "title": "Lowres",
+        "description": "Audio Reactive Low Resolution in P5JS",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground6.jpg",
+        "media": "assets/experiments/playground6.mp4"
+    },
+    {
+        "title": "Mamun Investment Onboarding",
+        "description": "Motion Design and Animation",
+        "tools": "",
+        "thumb": "assets/thumbs/playground10.jpg",
+        "media": "assets/experiments/playground10.mp4"
+    },
+    {
+        "title": "Flux",
+        "description": "Noise Field Visualization",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground8.jpg",
+        "media": "assets/experiments/playground8.png"
+    },
+    {
+        "title": "Straight Outta Olympus",
+        "description": "Brand and Graphic Design for College Fest",
+        "tools": "",
+        "thumb": "assets/thumbs/playground15.jpg",
+        "media": "assets/experiments/playground15.mp4"
+    },
+    {
+        "title": "Vaccine",
+        "description": "Illustration for Covid-19 Awareness",
+        "tools": "",
+        "thumb": "assets/thumbs/playground14.jpg",
+        "media": "assets/experiments/playground14.mp4"
+    },
+    {
+        "title": "Logo Exploration",
+        "description": "Logo's for covid variants in various design styles",
+        "tools": "",
+        "thumb": "assets/thumbs/playground17.jpg",
+        "media": "assets/experiments/playground17.mp4"
+    },
+    {
+        "title": "Clear Cocktail",
+        "description": "Packaging Design for a Beverage Brand",
+        "tools": "",
+        "thumb": "assets/thumbs/playground16.jpg",
+        "media": "assets/experiments/playground16.mp4"
+    },
+    {
+        "title": "Nothing Point",
+        "description": "Fluid Simulation Concept",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground7.jpg",
+        "media": "assets/experiments/playground7.png"
+    },
+    {
+        "title": "Bling Smart Accessories",
+        "description": "Product Design for Smart Wearable Concept",
+        "tools": "",
+        "thumb": "assets/thumbs/playground18.jpg",
+        "media": "assets/experiments/playground18.mp4"
+    },
+    {
+        "title": "Echo",
+        "description": "Recursive Pattern Echo",
+        "tools": "Javascript",
+        "thumb": "assets/thumbs/playground9.jpg",
+        "media": "assets/experiments/playground9.png"
+    }
 ];
